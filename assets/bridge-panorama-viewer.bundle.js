@@ -19548,7 +19548,7 @@ void main() {
       Math.sin(interviewElevation),
       Math.sin(interviewAzimuth) * Math.cos(interviewElevation)
     ) });
-    let lon = -60, lat = 0, down = false, x = 0, y = 0;
+    let lon = -28, lat = 0, down = false, x = 0, y = 0;
     window.addEventListener("resize", resize);
     resize();
     stage.addEventListener("pointerdown", (e) => {
@@ -19594,7 +19594,7 @@ void main() {
   } catch (e) {
     let paint = function() {
       fallback.style.backgroundPosition = dx + "px " + dy + "%";
-      interviewMarker.style.left = "calc(66% + " + dx + "px)";
+      interviewMarker.style.left = "calc(42% + " + dx + "px)";
       interviewMarker.style.top = (74 - (dy - 50) * 0.15) + "%";
     };
     console.error("WebGL unavailable; using panorama fallback", e);
@@ -19602,7 +19602,7 @@ void main() {
     fallback.style.cssText = 'position:absolute;inset:0;background-image:url("assets/bridge-generated-panorama.png");background-size:auto 115%;background-repeat:repeat-x;background-position:50% 50%;';
     stage.prepend(fallback);
     let dx = 0, dy = 50, down = false, x = 0, y = 0;
-    interviewMarker.style.left = "66%";
+    interviewMarker.style.left = "42%";
     interviewMarker.style.top = "74%";
     interviewMarker.hidden = false;
     ;

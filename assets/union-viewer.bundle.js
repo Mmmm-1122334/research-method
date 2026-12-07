@@ -19468,6 +19468,14 @@ void main() {
   }
 
   // union-viewer.js
+  const interviewMarker = document.getElementById("unionInterviewMarker");
+  const interview = document.getElementById("unionInterview");
+  interviewMarker.addEventListener("click", () => interview.showModal());
+
+  // Panorama coordinates of the pavement just in front of the bench.
+  const benchLongitude = 86.4;
+  const benchElevation = -11.9;
+  const openingLongitude = 78;
   var stage = document.getElementById("stage");
   var error = document.getElementById("error");
   try {
@@ -19482,6 +19490,13 @@ void main() {
         const az = Math.atan2(v.x, -v.z), elevation = Math.atan2(v.y, Math.hypot(v.x, v.z));
         const nx = az / panoUniforms.halfH.value, ny = Math.tan(elevation) / Math.tan(panoUniforms.halfV.value);
         const visible = v.z < 0 && Math.abs(nx) < 1.05 && Math.abs(ny) < 1.05;
+        if (h.el === interviewMarker) {
+          interviewMarker.hidden = !visible || stage.classList.contains("color") || stage.classList.contains("attention");
+          interviewMarker.style.left = (nx * 50 + 50) + "%";
+          interviewMarker.style.top = (-ny * 50 + 50) + "%";
+          interviewMarker.style.setProperty("--portrait-height", stage.clientHeight * 0.105 / Math.tan(panoUniforms.halfV.value) + "px");
+          continue;
+        }
         h.el.classList.toggle("visible", visible);
         if (visible) {
           const scale = Math.max(0.65, 1 - Math.abs(nx) * 0.25);
@@ -19534,7 +19549,14 @@ void main() {
       const phi = h.u * Math.PI * 2, theta = h.v * Math.PI;
       h.point = new Vector3(95 * Math.cos(phi) * Math.sin(theta), 95 * Math.cos(theta), 95 * Math.sin(phi) * Math.sin(theta));
     });
-    let lon = -60, lat = 0, down = false, x = 0, y = 0;
+    const benchAzimuth = MathUtils.degToRad(benchLongitude);
+    const benchLatitude = MathUtils.degToRad(benchElevation);
+    items.push({ el: interviewMarker, point: new Vector3(
+      Math.cos(benchAzimuth) * Math.cos(benchLatitude),
+      Math.sin(benchLatitude),
+      Math.sin(benchAzimuth) * Math.cos(benchLatitude)
+    ) });
+    let lon = openingLongitude, lat = 0, down = false, x = 0, y = 0;
     window.addEventListener("resize", resize);
     resize();
     stage.addEventListener("pointerdown", (e) => {
@@ -19579,15 +19601,28 @@ void main() {
     }));
   } catch (e) {
     let paint = function() {
-      fallback.style.backgroundPosition = `${dx}px ${dy}%`;
+      const imageHeight = stage.clientHeight * 1.15;
+      const imageWidth = imageHeight * 2;
+      const offsetX = stage.clientWidth / 2 - imageWidth * openingLongitude / 360 + dx;
+      const offsetY = (stage.clientHeight - imageHeight) * dy / 100;
+      fallback.style.backgroundPosition = offsetX + "px " + offsetY + "px";
+      const benchX = offsetX + imageWidth * benchLongitude / 360;
+      const wrappedX = benchX - Math.round((benchX - stage.clientWidth / 2) / imageWidth) * imageWidth;
+      interviewMarker.style.left = wrappedX + "px";
+      interviewMarker.style.top = offsetY + imageHeight * (0.5 - benchElevation / 180) + "px";
+      interviewMarker.style.setProperty("--portrait-height", imageHeight * 0.076 + "px");
+      interviewMarker.hidden = stage.classList.contains("color") || stage.classList.contains("attention") ||
+        wrappedX < 0 || wrappedX > stage.clientWidth;
     };
     console.error("WebGL unavailable; using panorama fallback", e);
     const fallback = document.createElement("div");
     fallback.style.cssText = 'position:absolute;inset:0;background-image:url("assets/union-generated.png");background-size:auto 115%;background-repeat:repeat-x;background-position:50% 50%;';
     stage.prepend(fallback);
     let dx = 0, dy = 50, down = false, x = 0, y = 0;
-    ;
+    paint();
+    window.addEventListener("resize", paint);
     stage.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button")) return;
       down = true;
       x = event.clientX;
       y = event.clientY;
@@ -19610,6 +19645,9 @@ void main() {
         c.classList.toggle("active", c === b);
         c.setAttribute("aria-pressed", c === b ? "true" : "false");
       });
+      stage.classList.remove("base", "color", "attention");
+      stage.classList.add(b.dataset.mode);
+      paint();
       fallback.style.filter = b.dataset.mode === "base" ? "none" : b.dataset.mode === "attention" ? "saturate(.95) hue-rotate(38deg) contrast(1.06)" : "saturate(1.65) hue-rotate(38deg) contrast(1.06)";
       document.getElementById("eyebrow").textContent = colors[b.dataset.mode][0];
       document.getElementById("desc").textContent = colors[b.dataset.mode][1];
