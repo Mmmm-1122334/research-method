@@ -25,3 +25,30 @@ body{font-family:var(--scene-font,Arial,'Microsoft YaHei',sans-serif)}
 
 /* Muted background in Pigeon Umwelt keeps the observation frames prominent. */
 .stage.attention canvas{filter:saturate(.95) hue-rotate(38deg) contrast(1.06)}
+
+.hint.drag-guide {
+  top: 44%;
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: 90vw;
+  padding: 0;
+  background: none;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 3px #150f25, 0 2px 12px #150f25;
+}
+.drag-guide-icon {
+  width: clamp(102px, 14vw, 166px);
+  filter: drop-shadow(0 2px 4px #150f25b3);
+}
+.drag-guide-title {
+  font: 500 clamp(16px, 2.4vw, 28px)/1.2 Arial, sans-serif;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.drag-guide-detail {
+  font: 400 clamp(12px, 1.55vw, 17px)/1.35 Arial, sans-serif;
+  color: #f2edfb;
+}
