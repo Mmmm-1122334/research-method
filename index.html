@@ -18,6 +18,43 @@ body{background:#f2f0f5;color:#292035}header{border-color:#807391}.brand b,.eyeb
 .umwelt-routes path{stroke-width:2.5;opacity:.68;vector-effect:non-scaling-stroke}
 .umwelt-blocks{stroke-width:1.25;opacity:.77}
 @media(max-width:700px){.umwelt-routes path{stroke-width:2}}
+
+.place.one { width: 21%; max-width: 258px; }
+.place.two { width: 17%; max-width: 212px; }
+.place.three { width: 18%; max-width: 225px; }
+.place .shape {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.place.one .shape {
+  height: 132px;
+  clip-path: polygon(8% 0, 81% 4%, 99% 28%, 94% 83%, 73% 100%, 5% 92%, 0 33%);
+}
+.place.two .shape {
+  height: 143px;
+  clip-path: polygon(12% 6%, 76% 0, 100% 23%, 96% 71%, 79% 98%, 24% 100%, 1% 77%, 0 28%);
+}
+.place.three .shape {
+  height: 157px;
+  clip-path: polygon(13% 0, 88% 5%, 100% 34%, 95% 69%, 74% 100%, 8% 91%, 0 30%);
+}
+.place::before {
+  display: block;
+  inset: 12px 5% -3px;
+  width: auto;
+  height: auto;
+  border-radius: 28%;
+  background: #28183c;
+  opacity: .24;
+  filter: blur(7px);
+  clip-path: none;
+  pointer-events: none;
+}
+@media (max-width:700px) {
+  .place.one { width: 61%; }
+  .place.two { width: 53%; }
+  .place.three { width: 56%; }
+}
 </style></head><body><main class="page"><div class="top"><div><div class="eyebrow">RESEARCH METHOD</div><h1>The relationship between<br class="title-break"> <span>Pigeons</span> and <span>NYC’s Urban<br class="title-break"> Spaces</span></h1><p>Xintong Chi &nbsp; · &nbsp; Ziyan Ma &nbsp; · &nbsp; Jiahui Zhang</p></div></div><div class="canvas" aria-label="Conceptual map of three field sites"><svg class="map-detail" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="street-grid" width="30" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M 0 0 H 30 M 0 0 V 20" fill="none" stroke="#70588d" stroke-width="1"/><rect x="4" y="4" width="20" height="11" fill="#a996bc" opacity=".34"/></pattern></defs><path d="M -80 28 L 350 60 L 1010 440 L 950 615 L 420 400 L -80 145 Z" fill="url(#street-grid)" opacity=".35"/><path d="M -50 155 C 150 195 230 300 430 350 S 780 500 1060 560 M 30 -60 C 180 65 270 180 470 245 S 830 325 1040 475" fill="none" stroke="#f7f4f8" stroke-width="16" opacity=".48"/><path d="M -50 155 C 150 195 230 300 430 350 S 780 500 1060 560 M 30 -60 C 180 65 270 180 470 245 S 830 325 1040 475" fill="none" stroke="#907ca7" stroke-width="1" opacity=".5"/><g fill="#8c76aa" opacity=".35"><path d="M 310 90 l 52 16 -13 25 -51 -16z M 700 375 l 67 23 -18 29 -65 -23z M 180 410 l 60 17 -15 31 -59 -18z M 835 65 l 46 17 -11 27 -46 -17z"/></g><g fill="#60477b" opacity=".45"><circle cx="360" cy="295" r="3"/><circle cx="700" cy="280" r="3"/><circle cx="255" cy="475" r="3"/><circle cx="910" cy="370" r="3"/></g></svg><svg class="umwelt-network" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
   <defs>
     <pattern id="umwelt-streets" width="15" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
