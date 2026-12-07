@@ -9,13 +9,13 @@
   background: none;
   border: 0;
   cursor: pointer;
-  transform: translate(-50%, calc(-100% + 21vh));
+  transform: translate(-50%, calc(-100% + 20vh));
 }
 .bridge-interview-marker[hidden] { display: none; }
 .bridge-interview-portrait {
   position: relative;
   display: block;
-  height: clamp(120px, 31vh, 270px);
+  height: clamp(145px, 45vh, 520px);
   aspect-ratio: 54 / 178;
   pointer-events: none;
   filter: drop-shadow(2px 3px 3px #0007);
@@ -44,7 +44,6 @@
   cursor: pointer;
 }
 .bridge-interview-marker:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
-.bridge-interview-marker:hover .bridge-interview-label { background: #494064; }
 .bridge-interview-dialog {
   position: fixed;
   inset: auto 4vw 5vh auto;
@@ -72,3 +71,29 @@
 .bridge-interview-dialog h2 { margin: 0; font-size: 20px; }
 .bridge-interview-dialog dt { margin-top: 14px; font-weight: 700; color: #dbcef6; }
 .bridge-interview-dialog dd { margin: 5px 0 0; line-height: 1.5; }
+
+.bridge-interview-label {
+  position: absolute;
+  left: 68%;
+  bottom: 16%;
+  padding: .65em .5em;
+  border: 0;
+  border-radius: 0;
+  background: rgba(82, 58, 133, .64);
+  color: #fff;
+  font-size: clamp(14px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.bridge-interview-marker:hover .bridge-interview-label {
+  background: rgba(82, 58, 133, .85);
+}
+@media (max-width: 460px) {
+  .bridge-interview-label {
+    left: auto;
+    right: 0;
+    bottom: 12%;
+    transform: translateX(48%);
+  }
+}
