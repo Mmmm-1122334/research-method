@@ -9,7 +9,7 @@
   background: none;
   border: 0;
   cursor: pointer;
-  transform: translate(-50%, -100%);
+  transform: translate(-50%, calc(-100% + 21vh));
 }
 .bridge-interview-marker[hidden] { display: none; }
 .bridge-interview-portrait {
@@ -63,6 +63,7 @@
 .bridge-interview-dialog header {
   display: flex;
   position: static;
+  pointer-events: auto;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
