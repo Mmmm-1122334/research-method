@@ -1,0 +1,73 @@
+.bridge-interview-marker {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  padding: 0;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform: translate(-50%, -100%);
+}
+.bridge-interview-marker[hidden] { display: none; }
+.bridge-interview-portrait {
+  position: relative;
+  display: block;
+  height: clamp(120px, 31vh, 270px);
+  aspect-ratio: 54 / 178;
+  pointer-events: none;
+  filter: drop-shadow(2px 3px 3px #0007);
+}
+.bridge-interview-portrait img {
+  position: absolute;
+  width: 666.667%;
+  height: 269.663%;
+  max-width: none;
+  left: -348.148%;
+  top: -138.764%;
+}
+.bridge-interview-portrait > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(29% 8%, 33% 6%, 37% 2%, 45% 1%, 59% 0%, 71% 1%, 77% 3%, 76% 12%, 86% 16%, 94% 21%, 94% 25%, 98% 29%, 99% 48%, 92% 52%, 83% 60%, 82% 72%, 83% 80%, 80% 90%, 85% 94%, 81% 95%, 83% 98%, 77% 100%, 32% 100%, 30% 98%, 39% 96%, 44% 93%, 47% 90%, 35% 81%, 26% 67%, 26% 59%, 31% 52%, 30% 49%, 17% 48%, 10% 45%, 9% 39%, 12% 36%, 2% 33%, 0% 30%, 2% 24%, 8% 19%, 19% 17%, 27% 14%, 37% 11%, 32% 9%);
+}
+.bridge-interview-label, .bridge-interview-close {
+  padding: 8px 12px;
+  border: 1px solid #b3a8d7;
+  border-radius: 7px;
+  background: #201d3a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.bridge-interview-marker:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.bridge-interview-marker:hover .bridge-interview-label { background: #494064; }
+.bridge-interview-dialog {
+  position: fixed;
+  inset: auto 4vw 5vh auto;
+  width: min(420px, 92vw);
+  max-height: min(76vh, 650px);
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  color: #f5f1fb;
+  background: #1d1a34f7;
+  border: 1px solid #9687b9;
+  border-radius: 12px;
+  box-shadow: 0 14px 44px #0007;
+}
+.bridge-interview-dialog::backdrop { background: #09061638; }
+.bridge-interview-dialog header {
+  display: flex;
+  position: static;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+}
+.bridge-interview-dialog h2 { margin: 0; font-size: 20px; }
+.bridge-interview-dialog dt { margin-top: 14px; font-weight: 700; color: #dbcef6; }
+.bridge-interview-dialog dd { margin: 5px 0 0; line-height: 1.5; }
