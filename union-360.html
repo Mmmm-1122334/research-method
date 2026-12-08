@@ -24,6 +24,17 @@
 @media (max-width: 460px) {
   .union-interview-marker .bridge-interview-label { right: auto; transform: none; }
 }
+.union-interview-heading { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.union-recording-button {
+  display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px;
+  padding: 6px; border: 0; border-radius: 6px; background: transparent;
+  color: #ddd2f6; cursor: pointer;
+}
+.union-recording-button:hover { background: #b3a8d733; color: #fff; }
+.union-recording-button svg { width: 22px; height: 22px; }
+.union-recording-button .union-pause-icon,
+.union-recording-button.is-playing .union-play-icon { display: none; }
+.union-recording-button.is-playing .union-pause-icon { display: inline; }
 </style>
 </head><body data-ambient="assets/union-ambient.mp3"><main class="stage" id="stage" tabindex="0" aria-label="360-degree scene. Drag or use arrow keys to look around.">
   <button type="button" id="unionInterviewMarker" class="bridge-interview-marker union-interview-marker" aria-haspopup="dialog" aria-controls="unionInterview" hidden>
@@ -44,9 +55,20 @@
 </svg>
 <dialog id="unionInterview" class="bridge-interview-dialog" aria-labelledby="unionInterviewTitle">
   <header>
-    <h2 id="unionInterviewTitle">Interview at Union Square</h2>
+    <div class="union-interview-heading">
+      <h2 id="unionInterviewTitle">Interview at Union Square</h2>
+      <button type="button" class="union-recording-button" id="unionRecordingButton" aria-label="Play interview recording" aria-controls="unionRecording" title="Play interview recording">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M3 9v6h4l5 4V5L7 9H3z"/>
+          <path class="union-play-icon" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+          <path class="union-pause-icon" d="M16 8v8m4-8v8"/>
+        </svg>
+      </button>
+    </div>
     <form method="dialog"><button class="bridge-interview-close" aria-label="Close interview" autofocus>×</button></form>
   </header>
+  <audio id="unionRecording" src="assets/union-interview-recording.m4a" preload="none"></audio>
+  <p id="unionRecordingError" role="status" hidden>Unable to play the recording. Please try again.</p>
   <dl>
     <dt>Do you usually interact with pigeons?</dt>
     <dd>I feed them all the time—every day.</dd>
@@ -57,7 +79,42 @@
     <dt>Do pigeons really like people, or are they just interested in food?</dt>
     <dd>I think it goes both ways. They respond to human before responding to human food. And they mainly interested in food.</dd>
   </dl>
-</dialog><a class="back-map" href="map-home.html">← Map</a><div class="hint drag-guide" id="hint">
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById("unionInterview");
+  const audio = document.getElementById("unionRecording");
+  const button = document.getElementById("unionRecordingButton");
+  const error = document.getElementById("unionRecordingError");
+
+  function updateButton() {
+    const playing = !audio.paused && !audio.ended;
+    const label = playing ? "Pause interview recording" : "Play interview recording";
+    button.classList.toggle("is-playing", playing);
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  for (const event of ["play", "pause", "ended"]) {
+    audio.addEventListener(event, updateButton);
+  }
+
+  button.addEventListener("click", async () => {
+    error.hidden = true;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    try {
+      await audio.play();
+    } catch (failure) {
+      if (failure.name !== "AbortError") error.hidden = false;
+      updateButton();
+    }
+  });
+  dialog.addEventListener("close", () => audio.pause());
+})();
+</script><a class="back-map" href="map-home.html">← Map</a><div class="hint drag-guide" id="hint">
   <svg class="drag-guide-icon" viewBox="0 0 200 96" fill="none" aria-hidden="true" focusable="false">
     <path d="M100 6a27 27 0 0 0-27 27v9h27z" fill="#b3a8cf"/>
     <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
